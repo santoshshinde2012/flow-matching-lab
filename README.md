@@ -30,6 +30,52 @@ Measured on an Apple M5 Max (18 cores, 36 GB RAM), Python 3.12.13 and PyTorch 2.
 | Digits (`06_digit_generation.json`) | Frechet distance at NFE 1 | OT-CFM 9.2845, 2-rectified flow 1.2386, MeanFlow / Shortcut 0.9296 |
 | Digits (`06_digit_generation.json`) | Frechet distance at NFE 16 | OT-CFM 0.3149, 2-rectified flow 0.4154, MeanFlow / Shortcut 0.2877; real-split reference 0.3253 |
 
+## Measured Result Snapshots
+
+All charts below were drawn by `python -m poc figures` from the saved measurements in `results/*.json`.
+
+### The machine behind the measurements
+
+![CPU vs Apple GPU timing and recorded machine and library versions](figures/machine.png)
+
+*For 200 training steps of the small flow matching model, the CPU takes 0.21 s and the Apple GPU 0.22 s; versions are recorded in `results/00_machine.json`.*
+
+### The OT path by hand
+
+![OT interpolation path, crossing pairs and Euler paths for two couplings](figures/by_hand_ot_path.png)
+
+*Where two pairs cross, the average velocity points between them and the averaged flow bends: the path length ratio is 1.0449 for the independent coupling and 1.0000 for the non-crossing coupling.*
+
+### OT-CFM vs. DDPM
+
+![Sliced Wasserstein, mode coverage and sampling time for OT-CFM and DDPM by NFE](figures/cfm_vs_ddpm_nfe.png)
+
+*At NFE 4, OT-CFM reaches sliced Wasserstein 0.1555 while DDPM is at 0.5414; at NFE 64, DDPM is lower (0.0957 against 0.1388).*
+
+### Reflow
+
+![Straightness and samples for 1-rectified and 2-rectified flow](figures/rectified_flow_reflow.png)
+
+*Reflow straightens the paths: straightness error falls from 1.4457 to 0.0047, and at NFE 1 sliced Wasserstein falls from 1.2774 to 0.1325.*
+
+### One-step generation
+
+![One-step samples and quality by NFE for OT-CFM, 2-rectified flow and MeanFlow / Shortcut](figures/meanflow_shortcut_onestep.png)
+
+*At NFE 1, sliced Wasserstein is 1.2774 for OT-CFM, 0.1325 for 2-rectified flow and 0.1290 for MeanFlow / Shortcut.*
+
+### Timestep sampling and solvers
+
+![Sliced Wasserstein by NFE for Euler, midpoint and Heun under uniform and logit-normal timesteps](figures/schedule_and_solvers.png)
+
+*With Euler at NFE 2, logit-normal timestep sampling gives sliced Wasserstein 0.2350, against 0.4017 with uniform sampling.*
+
+### Digit generation
+
+![Digit generation metrics and sample grids by NFE](figures/digit_generation.png)
+
+*At NFE 1, the feature-space Frechet distance is 9.2845 for OT-CFM, 1.2386 for 2-rectified flow and 0.9296 for MeanFlow / Shortcut; the real-split reference is 0.3253.*
+
 ## Architecture and SOLID Design
 
 | Module | Responsibility |
@@ -105,6 +151,7 @@ flow-matching-lab/
 │   ├── figures.py
 │   ├── results.py
 │   └── __main__.py       # python -m poc
+├── figures/              # measured result charts (PNG)
 ├── results/              # measured outputs (JSON)
 ├── tests/
 ├── pyproject.toml
