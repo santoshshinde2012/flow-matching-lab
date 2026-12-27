@@ -1,0 +1,23 @@
+{
+  "cpu": "Apple M5 Max",
+  "memory_gb": 38.7,
+  "threads_used": 4,
+  "os": "Darwin",
+  "os_version": "27.3",
+  "python": "3.12.13",
+  "device": "mps",
+  "torch": "2.16.0",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "psutil": "7.2.2",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1",
+  "device_check": {
+    "model": "time-conditioned MLP velocity field, 3 hidden layers of width 128",
+    "steps": 200,
+    "batch": 512,
+    "cpu_seconds": 0.21,
+    "mps_seconds": 0.22,
+    "mps_speedup": 0.95
+  }
+}
