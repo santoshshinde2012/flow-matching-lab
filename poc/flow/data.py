@@ -1,4 +1,4 @@
-"""Data: an 8-Gaussian mixture in 2D, a ring, and the real 8x8 digits from scikit-learn."""
+"""Data: an 8-Gaussian mixture in 2D, and the real 8x8 digits from scikit-learn."""
 
 import math
 from dataclasses import dataclass
@@ -21,19 +21,6 @@ class GaussianMixture2D:
     def sample(self, n: int, generator: torch.Generator) -> torch.Tensor:
         idx = torch.randint(0, self.modes, (n,), generator=generator)
         return self.centers()[idx] + self.std * torch.randn(n, 2, generator=generator)
-
-
-@dataclass(frozen=True)
-class Ring2D:
-    """Points spread evenly around a circle, with a little noise."""
-
-    radius: float = 2.0
-    std: float = 0.1
-
-    def sample(self, n: int, generator: torch.Generator) -> torch.Tensor:
-        angles = torch.rand(n, generator=generator) * 2 * math.pi
-        pts = torch.stack([self.radius * torch.cos(angles), self.radius * torch.sin(angles)], 1)
-        return pts + self.std * torch.randn(n, 2, generator=generator)
 
 
 def noise(n: int, dim: int, generator: torch.Generator) -> torch.Tensor:

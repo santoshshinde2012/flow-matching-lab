@@ -85,7 +85,7 @@ All charts below were drawn by `python -m poc figures` from the saved measuremen
 | `poc/flow/solvers.py` | `EulerSolver`, `MidpointSolver`, `HeunSolver`, `FlowSampler`, `AverageVelocitySampler`, `DDPMReverseSampler` |
 | `poc/flow/models.py` | Time-conditioned networks: `TimeMLP`, `TwoTimeMLP`, `DigitConvVelocity` and others |
 | `poc/flow/trainers.py` | `FlowMatchingTrainer`, `DDPMTrainer`, `ReflowTrainer`, `ShortcutTrainer` |
-| `poc/flow/data.py` | `GaussianMixture2D`, `Ring2D` and `DigitSet` (scikit-learn digits) |
+| `poc/flow/data.py` | `GaussianMixture2D` and `DigitSet` (scikit-learn digits) |
 | `poc/flow/metrics.py` | Sliced Wasserstein, MMD, mode coverage and digit metrics |
 | `poc/experiments/` | `Experiment` base class and one class per experiment; each returns plain data |
 | `poc/results.py` | `ResultReader` / `ResultWriter` protocols and the JSON `ResultStore` |

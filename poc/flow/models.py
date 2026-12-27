@@ -89,17 +89,5 @@ class DigitConvVelocity(nn.Module):
         return out.reshape(x.shape[0], -1)
 
 
-class InstantVelocity(nn.Module):
-    """Wrap a two-time field as an instantaneous field by setting r = t."""
-
-    def __init__(self, model: TwoTimeMLP | DigitConvVelocity) -> None:
-        super().__init__()
-        self.model = model
-
-    def forward(self, x: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
-        out: torch.Tensor = self.model(x, t, t)
-        return out
-
-
 def count_parameters(model: nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
